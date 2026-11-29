@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <rect width="480" height="280" rx="6" fill="#1A1921"/><rect x="1" y="1" width="478" height="278" rx="5" stroke="#494352"/>
+  <rect x="35" y="35" width="410" height="210" rx="3" fill="#23212B" stroke="#585064" stroke-dasharray="6 6"/>
+  <path d="M179 174 218 130l28 30 24-22 43 47H179Z" fill="#75678B" fill-opacity=".58"/>
+  <circle cx="292" cy="104" r="18" fill="#BCA9DB" fill-opacity=".6"/>
+  <text x="240" y="220" text-anchor="middle" fill="#C6B9D5" font-family="monospace" font-size="10" letter-spacing="1.5">NO IMAGE WAS GENERATED</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs><linearGradient id="night" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#282633"/><stop offset="1" stop-color="#111218"/></linearGradient><pattern id="scan" width="4" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h4" stroke="#D5C8F3" stroke-opacity=".08"/></pattern></defs>
+  <rect width="640" height="360" rx="8" fill="url(#night)"/><path d="M54 0v360M586 0v360M54 82h532M54 290h532" stroke="#6C6378" stroke-opacity=".34"/>
+  <path d="M106 82 230 360M534 82 410 360M190 82 278 360M450 82l-88 278" stroke="#81758D" stroke-opacity=".18"/>
+  <path d="M54 284h532" stroke="#B6A6D3" stroke-opacity=".26" stroke-dasharray="8 8"/>
+  <path d="M293 68h54l15 24h-84z" fill="#B7A6D6" fill-opacity=".16" stroke="#B7A6D6" stroke-opacity=".55"/>
+  <circle cx="320" cy="146" r="19" fill="#B9A3D9" fill-opacity=".22"/><path d="M287 232c4-43 14-64 33-64s29 21 33 64l13 26h-92z" fill="#B9A3D9" fill-opacity=".16" stroke="#B9A3D9" stroke-opacity=".45"/>
+  <path d="M317 131h6m-5 0v5" stroke="#F0D9A5" stroke-width="2"/><rect width="640" height="360" rx="8" fill="url(#scan)"/>
+  <rect x="18" y="16" width="190" height="28" rx="3" fill="#08090D" fill-opacity=".78" stroke="#716783"/><circle cx="33" cy="30" r="4" fill="#DA9BAE"/><text x="45" y="34" fill="#E3DDEA" font-family="monospace" font-size="10" letter-spacing="1.4">SIMULATED · CAM 02</text>
+  <text x="20" y="337" fill="#D2C8E1" font-family="monospace" font-size="10" letter-spacing="1">FICTIONAL CCTV-STYLE RECORD · NO FOOTAGE</text>
+</svg>
