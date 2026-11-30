@@ -56,6 +56,19 @@ Choose **Try the prebuilt demo** on the landing page. If the Gemini key is missi
 - `POST /api/mysteries/:id/guess` — evaluate a case suspect and reveal the solution
 - `POST /api/mysteries/:id/replay` — reset play state while retaining the same case
 
+## Client source structure
+
+```text
+client/src/api/           API request helpers and mystery endpoints
+client/src/components/    Shared layout, evidence, investigation, and suspect UI
+client/src/hooks/         Browser session persistence hooks
+client/src/pages/         Home, setup, briefing, evidence, accusation, and result screens
+client/src/styles/        Global visual styles
+client/src/test/          Shared test setup
+```
+
+Run the EvidenceCard component test with `npm test` from the repository root.
+
 All mystery content is fictional and synthetic. CCTV is represented as a simulated text record; image generation is not configured in this MVP. Public API responses are built from explicit allowlisted fields. The culprit, solution, and decisive flags remain server-side until a valid suspect ID is submitted.
 
 ## Project layout
