@@ -26,7 +26,7 @@ A single-player fictional investigation game. Create a premise, inspect syntheti
    npm run dev
    ```
 
-   The React app is at http://localhost:5173 and the API at http://localhost:5000/api. The root workspace manages the single `package-lock.json` and shared `node_modules` directory.
+   The React app is at http://localhost:5173. Check the API and database status at http://localhost:5000/api/health; the `/api` base path itself is not a page. The root workspace manages the single `package-lock.json` and shared `node_modules` directory.
 
 For a production client build, run `npm run build`. Start the API with `npm start` from the project root after configuring `server/.env`.
 
