@@ -14,6 +14,7 @@ const getCase = async id => {
 };
 const saveCase = async data => {
   if (mongoose.connection.readyState === 1) return new MysteryCase(data).save();
+  if (process.env.NODE_ENV === 'production') throw new Error('DATABASE_UNAVAILABLE');
   const record = { ...structuredClone(data), id: `demo-${Date.now()}-${Math.random().toString(16).slice(2)}`, status:'active' };
   memoryCases.set(record.id, record); return record;
 };
@@ -34,12 +35,18 @@ router.post('/', async (req,res) => {
     }
     const saved = await saveCase(mystery);
     res.status(201).json(toPublicCase(saved));
-  } catch { errors(res,500,'DATABASE_ERROR','The case could not be saved. Check the database connection and try again.'); }
+  } catch (error) {
+    if (error.message === 'DATABASE_UNAVAILABLE') return errors(res,503,'DATABASE_UNAVAILABLE','The database is not connected yet. Please try again shortly.');
+    errors(res,500,'DATABASE_ERROR','The case could not be saved. Check the database connection and try again.');
+  }
 });
 
 router.post('/demo', async (_req,res) => {
   try { const saved = await saveCase(structuredClone(demoMystery)); res.status(201).json(toPublicCase(saved)); }
-  catch { errors(res,500,'DATABASE_ERROR','The demo case could not be saved. Please try again.'); }
+  catch (error) {
+    if (error.message === 'DATABASE_UNAVAILABLE') return errors(res,503,'DATABASE_UNAVAILABLE','The database is not connected yet. Please try again shortly.');
+    errors(res,500,'DATABASE_ERROR','The demo case could not be saved. Please try again.');
+  }
 });
 
 router.get('/:id', async (req,res) => {
