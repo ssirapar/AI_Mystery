@@ -30,6 +30,18 @@ A single-player fictional investigation game. Create a premise, inspect syntheti
 
 For a production client build, run `npm run build`. Start the API with `npm start` from the project root after configuring `server/.env`.
 
+## Production deployment
+
+The repository includes a Render Blueprint for the API (`render.yaml`) and Vercel build settings (`vercel.json`). Deploy the API from the project root with the Render Blueprint so the shared workspace lockfile is used. Deploy the Vite client from the repository root in Vercel.
+
+1. Push the repository to GitHub and import it into Vercel. Use the repository root as the project root. Deploy once to get the production Vercel origin, such as `https://your-project.vercel.app`.
+2. In MongoDB Atlas, create a database user with read/write access to the application database, create or select a cluster, and copy its SRV connection string. Set the database name in the path and URL-encode any special characters in the password. Add the Render service's outbound IP addresses to Atlas **Network Access**; avoid allowing `0.0.0.0/0`.
+3. In Render, create a Blueprint from this repository and branch. Set `MONGODB_URI` to the Atlas connection string and `CLIENT_ORIGIN` to the exact Vercel production origin (no trailing slash). Render starts the API with the workspace command and checks `/api/health`.
+4. Copy the deployed Render API origin, such as `https://ai-mystery-room-api.onrender.com`, into Vercel's `VITE_API_BASE_URL` environment variable for Production, then redeploy. Set `GEMINI_API_KEY` in Render if generated cases are desired; without it, creation falls back to the prebuilt demo.
+5. Confirm `https://<render-service>/api/health` reports `"database":"connected"`. On the Vercel site, create a mystery, open its briefing and evidence room, submit an accusation, and replay it. Set `CLIENT_ORIGIN` to any additional Vercel preview origins only when those previews need API access.
+
+Never commit `.env` files or put secrets in Vercel's `VITE_` variables. Only the public API origin belongs in `VITE_API_BASE_URL`; database and Gemini credentials belong in Render's secret environment settings. The free Render service may spin down while idle, so its first request after inactivity can be delayed.
+
 ## Demo mode
 
 Choose **Try the prebuilt demo** on the landing page. If the Gemini key is missing or the provider is unavailable, normal case creation also falls back to the same clearly labeled demo mystery. Demo cases use temporary memory storage when MongoDB is not connected and will not survive a server restart. Configure MongoDB for persistent cases.

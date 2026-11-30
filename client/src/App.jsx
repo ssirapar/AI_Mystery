@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
-const API = `${import.meta.env.VITE_API_BASE_URL || ''}/api/mysteries`;
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+const API = `${API_BASE}/api/mysteries`;
 const example = 'A celebrated chef’s handwritten recipe book disappears from a locked restaurant office during the final service of the season.';
 const filters = [['all','All evidence'],['message','Messages'],['document','Documents'],['image','Images'],['cctv','CCTV'],['witness_statement','Witness statements'],['access_log','Access logs']];
 const symbols = { message:'◌', witness_statement:'❝', document:'▤', image:'▧', cctv:'◉', access_log:'⌁', other:'◇' };
